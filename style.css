@@ -880,3 +880,985 @@ ul {
     align-items: center;
   }
 }
+
+/* ==========================================================================
+   8. SUB1 PAGE — WHAT'S IN MY POT? (Split Pot & 6 Ingredients Layout)
+   ========================================================================== */
+.nav__link--active::after {
+  width: 100%;
+}
+
+.pot-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pot-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hidden Checkbox Controller */
+.pot-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Split-Screen Background Stage (Left Gray / Right White) */
+.pot-stage {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - 95px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 0 44px;
+  background: linear-gradient(to right, #767676 50%, #ffffff 50%);
+  overflow: hidden;
+}
+
+/* Top Title Spanning Center Split */
+.pot-stage__header {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 24px;
+}
+
+.pot-stage__title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #111111;
+  paint-order: stroke fill;
+  text-shadow:
+    -1px -1px 0 #111111,
+     1px -1px 0 #111111,
+    -1px  1px 0 #111111,
+     1px  1px 0 #111111;
+}
+
+/* 3-Column Workspace */
+.pot-stage__workspace {
+  position: relative;
+  z-index: 15;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(190px, 24%) 1fr minmax(190px, 24%);
+  align-items: center;
+  width: 100%;
+}
+
+/* Left & Right Ingredient Trays */
+.pot-tray {
+  position: relative;
+  z-index: 10;
+  background-color: #d9d9d9;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  min-height: 540px;
+}
+
+.pot-tray--left {
+  justify-content: flex-end;
+  padding-right: 48px;
+}
+
+.pot-tray--right {
+  justify-content: flex-start;
+  padding-left: 48px;
+}
+
+.pot-tray__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Individual Ingredient Item (No Gray Square Box — Transparent Image + Label) */
+.pot-ingredient {
+  position: relative;
+  width: 120px;
+  height: 136px;
+  background: transparent;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pot-ingredient__media {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.pot-ingredient__img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  position: relative;
+  z-index: 20;
+  transform: translate(0, 0) scale(1) rotate(0deg);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  will-change: transform;
+}
+
+.pot-ingredient__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: opacity 0.35s ease, transform 0.25s ease;
+}
+
+.pot-ingredient__name {
+  font-family: var(--font-serif-kr);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+
+.pot-ingredient__en {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #555555;
+  text-transform: uppercase;
+}
+
+/* Hover Interaction (Unchecked State) */
+.pot-ingredient:hover .pot-ingredient__img {
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+}
+
+.pot-ingredient:hover .pot-ingredient__label {
+  transform: translateY(-2px);
+}
+
+/* Keyboard Focus Accessibility */
+#ing-01:focus-visible ~ .pot-stage__workspace .pot-ingredient--01,
+#ing-02:focus-visible ~ .pot-stage__workspace .pot-ingredient--02,
+#ing-03:focus-visible ~ .pot-stage__workspace .pot-ingredient--03,
+#ing-04:focus-visible ~ .pot-stage__workspace .pot-ingredient--04,
+#ing-05:focus-visible ~ .pot-stage__workspace .pot-ingredient--05,
+#ing-06:focus-visible ~ .pot-stage__workspace .pot-ingredient--06 {
+  outline: 1px solid #111111;
+  outline-offset: 4px;
+}
+
+/* Checked State: Move Each Ingredient Into Unique Position & Scale Inside Pot */
+#ing-01:checked ~ .pot-stage__workspace .pot-ingredient--01 .pot-ingredient__img {
+  transform: translate(calc(26vw + 108px - 4.2vw), 92px) scale(1.12) rotate(-14deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+#ing-02:checked ~ .pot-stage__workspace .pot-ingredient--02 .pot-ingredient__img {
+  transform: translate(calc(26vw + 108px - 1.2vw), -36px) scale(1.22) rotate(10deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+#ing-03:checked ~ .pot-stage__workspace .pot-ingredient--03 .pot-ingredient__img {
+  transform: translate(calc(26vw + 108px - 3.6vw), -128px) scale(0.96) rotate(-16deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+#ing-04:checked ~ .pot-stage__workspace .pot-ingredient--04 .pot-ingredient__img {
+  transform: translate(calc(-26vw - 108px + 4.2vw), 102px) scale(1.24) rotate(12deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+#ing-05:checked ~ .pot-stage__workspace .pot-ingredient--05 .pot-ingredient__img {
+  transform: translate(calc(-26vw - 108px + 1.8vw), -8px) scale(1.06) rotate(-8deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+#ing-06:checked ~ .pot-stage__workspace .pot-ingredient--06 .pot-ingredient__img {
+  transform: translate(calc(-26vw - 108px + 0.6vw), -118px) scale(0.95) rotate(14deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+/* Subtle Label Dimming When Ingredient Is Inside the Pot */
+#ing-01:checked ~ .pot-stage__workspace .pot-ingredient--01 .pot-ingredient__label,
+#ing-02:checked ~ .pot-stage__workspace .pot-ingredient--02 .pot-ingredient__label,
+#ing-03:checked ~ .pot-stage__workspace .pot-ingredient--03 .pot-ingredient__label,
+#ing-04:checked ~ .pot-stage__workspace .pot-ingredient--04 .pot-ingredient__label,
+#ing-05:checked ~ .pot-stage__workspace .pot-ingredient--05 .pot-ingredient__label,
+#ing-06:checked ~ .pot-stage__workspace .pot-ingredient--06 .pot-ingredient__label {
+  opacity: 0.42;
+}
+
+/* Center Pot Area */
+.pot-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 16px;
+}
+
+/* Split Shabu Pot Circle */
+.pot-circle {
+  position: relative;
+  width: clamp(250px, 28vw, 400px);
+  height: clamp(250px, 28vw, 400px);
+  border-radius: 50%;
+  background: linear-gradient(to right, #ffffff 50%, #767676 50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pot-circle:hover {
+  transform: scale(1.015);
+}
+
+.pot-circle__label {
+  font-family: var(--font-serif-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.pot-circle__label--left {
+  color: #111111;
+}
+
+.pot-circle__label--right {
+  color: #ffffff;
+}
+
+/* Reset Button */
+.pot-reset-wrap {
+  position: relative;
+  z-index: 25;
+}
+
+.pot-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 148px;
+  padding: 16px 36px;
+  background-color: #d9d9d9;
+  color: #111111;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pot-reset-btn:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* Diagonal Chopsticks Graphic from Bottom Right into Pot */
+.pot-chopsticks {
+  position: absolute;
+  right: 22%;
+  bottom: -60px;
+  display: flex;
+  gap: 14px;
+  transform: rotate(-42deg);
+  transform-origin: bottom center;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.pot-chopstick {
+  width: 14px;
+  height: 460px;
+  background-color: #d9d9d9;
+  display: block;
+}
+
+/* Responsive Layout for Tablet & Mobile */
+@media (max-width: 900px) {
+  .pot-stage {
+    background: linear-gradient(to bottom, #767676 50%, #ffffff 50%);
+    padding: 36px 20px 48px;
+  }
+
+  .pot-stage__workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pot-tray {
+    min-height: auto;
+    padding: 20px 12px;
+    justify-content: center;
+  }
+
+  .pot-tray--left,
+  .pot-tray--right {
+    padding: 20px 12px;
+    justify-content: center;
+  }
+
+  .pot-tray__grid {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .pot-ingredient {
+    width: 100px;
+    height: 122px;
+  }
+
+  .pot-ingredient__media {
+    width: 78px;
+    height: 78px;
+  }
+
+  .pot-ingredient__img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .pot-center {
+    order: -1;
+    gap: 24px;
+  }
+
+  /* Mobile Checked Positions (Move Up Into Top Pot Circle) */
+  #ing-01:checked ~ .pot-stage__workspace .pot-ingredient--01 .pot-ingredient__img {
+    transform: translate(56px, -290px) scale(1.05) rotate(-14deg);
+  }
+
+  #ing-02:checked ~ .pot-stage__workspace .pot-ingredient--02 .pot-ingredient__img {
+    transform: translate(-18px, -250px) scale(1.12) rotate(10deg);
+  }
+
+  #ing-03:checked ~ .pot-stage__workspace .pot-ingredient--03 .pot-ingredient__img {
+    transform: translate(-140px, -220px) scale(0.95) rotate(-16deg);
+  }
+
+  #ing-04:checked ~ .pot-stage__workspace .pot-ingredient--04 .pot-ingredient__img {
+    transform: translate(148px, -455px) scale(1.14) rotate(12deg);
+  }
+
+  #ing-05:checked ~ .pot-stage__workspace .pot-ingredient--05 .pot-ingredient__img {
+    transform: translate(22px, -420px) scale(1.02) rotate(-8deg);
+  }
+
+  #ing-06:checked ~ .pot-stage__workspace .pot-ingredient--06 .pot-ingredient__img {
+    transform: translate(-80px, -385px) scale(0.94) rotate(14deg);
+  }
+
+  .pot-chopsticks {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   9. SUB2 PAGE — THE SHABU EDIT (Editorial Magazine Issue Layout)
+   ========================================================================== */
+.mag-hero {
+  margin-bottom: 64px;
+}
+
+/* Table of Contents Strip */
+.mag-toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  margin-top: 40px;
+}
+
+.mag-toc__item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 16px;
+  border-right: 1px solid var(--color-line-light);
+  transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.mag-toc__item:last-child {
+  border-right: none;
+}
+
+.mag-toc__item:hover {
+  background-color: var(--color-hover-bg);
+  padding-left: 22px;
+}
+
+.mag-toc__num {
+  font-family: var(--font-serif-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mag-toc__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+}
+
+/* Editorial Magazine Sections */
+.mag-section {
+  padding-top: 84px;
+  padding-bottom: 84px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.mag-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 20px;
+}
+
+.mag-section__header {
+  margin-bottom: 48px;
+}
+
+.mag-section__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-line-light);
+  margin-bottom: 22px;
+}
+
+.section-num {
+  font-family: var(--font-serif-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.mag-section__meta .section-label {
+  margin-bottom: 0;
+}
+
+.mag-section__title {
+  font-family: var(--font-serif-display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--color-text-main);
+  word-break: keep-all;
+}
+
+.mag-section__title span {
+  font-family: var(--font-serif-kr);
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin-left: 8px;
+}
+
+.mag-section__desc {
+  font-family: var(--font-serif-kr);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--color-text-secondary);
+  max-width: 720px;
+  margin-top: 16px;
+  word-break: keep-all;
+}
+
+/* Two-Column Magazine Spread */
+.mag-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .mag-spread {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 64px;
+  }
+
+  .mag-spread--reverse .mag-spread__media {
+    order: 2;
+  }
+
+  .mag-spread--reverse .mag-spread__content {
+    order: 1;
+  }
+}
+
+.mag-photo-frame {
+  border: 1px solid var(--color-line);
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.mag-photo {
+  width: 100%;
+  height: clamp(300px, 42vh, 460px);
+  object-fit: cover;
+  filter: grayscale(20%) contrast(104%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+}
+
+.mag-photo-frame:hover .mag-photo {
+  transform: scale(1.03);
+  filter: grayscale(0%) contrast(104%);
+}
+
+.mag-photo__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.mag-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--color-line-light);
+  border-right: 1px solid var(--color-line-light);
+  border-bottom: 1px solid var(--color-line-light);
+}
+
+.spec-cell {
+  padding: 14px 12px;
+  border-right: 1px solid var(--color-line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-cell:last-child {
+  border-right: none;
+}
+
+.spec-cell__key {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-text-muted);
+}
+
+.spec-cell__val {
+  font-family: var(--font-serif-kr);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+/* Spread Content & Intro Block */
+.mag-intro-block {
+  padding-bottom: 28px;
+  margin-bottom: 8px;
+}
+
+.block-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.block-heading {
+  font-family: var(--font-serif-kr);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text-main);
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+
+.block-text {
+  font-family: var(--font-serif-kr);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+/* Compact Accordion Adjustment for Sub2 */
+.mag-accordion {
+  border-top: 1px solid var(--color-line);
+}
+
+.mag-accordion .accordion-question {
+  padding: 22px 12px;
+}
+
+.mag-accordion .accordion-question:hover {
+  padding-left: 20px;
+}
+
+.mag-accordion .q-index {
+  width: 36px;
+  font-size: 1.2rem;
+}
+
+.mag-accordion .q-title {
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.mag-accordion .accordion-answer {
+  padding: 4px 16px 26px 48px;
+}
+
+.mag-accordion--wide {
+  margin-top: 40px;
+}
+
+/* 03. Broth Lab Versus Block */
+.lab-versus {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--color-line);
+}
+
+@media (min-width: 820px) {
+  .lab-versus {
+    grid-template-columns: 1fr 72px 1fr;
+  }
+}
+
+.lab-versus__col {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background-color 0.25s ease;
+}
+
+.lab-versus__col:hover {
+  background-color: var(--color-hover-bg);
+}
+
+.lab-versus__tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-text-muted);
+}
+
+.lab-versus__title {
+  font-family: var(--font-serif-kr);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.lab-versus__title span {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.lab-versus__desc {
+  font-family: var(--font-serif-kr);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+.lab-versus__meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line-light);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.lab-versus__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  padding: 12px;
+  font-family: var(--font-serif-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 820px) {
+  .lab-versus__divider {
+    border-top: none;
+    border-bottom: none;
+    border-left: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
+  }
+}
+
+/* 04. Sauce Collection Columns */
+.sauce-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (min-width: 820px) {
+  .sauce-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sauce-col {
+  padding: 38px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background-color 0.25s ease;
+}
+
+.sauce-col:first-child {
+  border-bottom: 1px solid var(--color-line-light);
+}
+
+@media (min-width: 820px) {
+  .sauce-col:first-child {
+    border-bottom: none;
+    border-right: 1px solid var(--color-line);
+  }
+}
+
+.sauce-col:hover {
+  background-color: var(--color-hover-bg);
+}
+
+.sauce-col__num {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.sauce-col__title {
+  font-family: var(--font-serif-kr);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.sauce-col__title span {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.sauce-col__body {
+  font-family: var(--font-serif-kr);
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+.sauce-col__notes {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-main);
+}
+
+/* 05. Chef of the Month Spotlight */
+.chef-spotlight {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--color-line);
+}
+
+@media (min-width: 860px) {
+  .chef-spotlight {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+.chef-spotlight__thumb {
+  border-bottom: 1px solid var(--color-line);
+  background-color: #000000;
+  overflow: hidden;
+}
+
+@media (min-width: 860px) {
+  .chef-spotlight__thumb {
+    border-bottom: none;
+    border-right: 1px solid var(--color-line);
+  }
+}
+
+.chef-spotlight__img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  max-height: 460px;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(108%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.chef-spotlight:hover .chef-spotlight__img {
+  transform: scale(1.03);
+  filter: grayscale(0%) contrast(105%);
+}
+
+.chef-spotlight__body {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.chef-spotlight__badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.chef-spotlight__name {
+  font-family: var(--font-serif-kr);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.chef-spotlight__name span {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+.chef-spotlight__restaurant {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.chef-spotlight__intro {
+  font-family: var(--font-serif-kr);
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+.chef-spotlight__quote {
+  font-family: var(--font-serif-kr);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  padding: 18px 0 18px 20px;
+  border-left: 2px solid var(--color-line);
+  word-break: keep-all;
+}
+
+.chef-spotlight__action {
+  padding-top: 8px;
+}
+
+.chef-read-more {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.chef-read-more:hover {
+  background-color: var(--color-text-main);
+  color: var(--color-bg);
+}
+
+@media (max-width: 720px) {
+  .mag-toc__item {
+    border-right: none;
+    border-bottom: 1px solid var(--color-line-light);
+  }
+  .mag-toc__item:last-child {
+    border-bottom: none;
+  }
+  .chef-spotlight__body {
+    padding: 28px 20px;
+  }
+}
