@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHAT'S IN MY POT? — WIMP Magazine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pot-page">
+
+  <!-- HEADER (index.html & style.css 기준 동일 구성) -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">WIMP</a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="sub1.html" class="nav__link nav__link--active">POT</a></li>
+          <li class="nav__item"><a href="index.html#sauce" class="nav__link">SAUCE</a></li>
+          <li class="nav__item"><a href="index.html#magazine" class="nav__link">MAGAZINE</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE COMPOSITION STAGE -->
+  <main class="pot-stage">
+
+    <!-- TITLE OVER CENTER SPLIT -->
+    <div class="pot-stage__header">
+      <h1 class="pot-stage__title">WHAT’S IN MY POT?</h1>
+    </div>
+
+    <!-- MAIN 3-COLUMN LAYOUT: LEFT TRAY / CENTER POT / RIGHT TRAY -->
+    <div class="pot-stage__workspace">
+
+      <!-- LEFT INGREDIENT TRAY (3 ITEMS) -->
+      <aside class="pot-tray pot-tray--left" aria-label="샤브샤브 재료 왼쪽 목록">
+        <div class="pot-tray__grid">
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">01</span>
+            <span class="pot-ingredient__name">청경채</span>
+            <span class="pot-ingredient__en">BOK CHOY</span>
+          </div>
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">02</span>
+            <span class="pot-ingredient__name">배추</span>
+            <span class="pot-ingredient__en">NAPA CABBAGE</span>
+          </div>
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">03</span>
+            <span class="pot-ingredient__name">양송이버섯</span>
+            <span class="pot-ingredient__en">MUSHROOM</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER SHABU POT -->
+      <section class="pot-center" aria-label="샤브샤브 냄비">
+        <div class="pot-circle">
+          <span class="pot-circle__label pot-circle__label--left">DASHI</span>
+          <span class="pot-circle__label pot-circle__label--right">SHABU POT</span>
+        </div>
+
+        <div class="pot-reset-wrap">
+          <a href="sub1.html" class="pot-reset-btn">RESET</a>
+        </div>
+      </section>
+
+      <!-- RIGHT INGREDIENT TRAY (3 ITEMS) -->
+      <aside class="pot-tray pot-tray--right" aria-label="샤브샤브 재료 오른쪽 목록">
+        <div class="pot-tray__grid">
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">04</span>
+            <span class="pot-ingredient__name">소고기</span>
+            <span class="pot-ingredient__en">BEEF</span>
+          </div>
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">05</span>
+            <span class="pot-ingredient__name">숙주나물</span>
+            <span class="pot-ingredient__en">BEAN SPROUTS</span>
+          </div>
+          <div class="pot-ingredient">
+            <span class="pot-ingredient__num">06</span>
+            <span class="pot-ingredient__name">두부</span>
+            <span class="pot-ingredient__en">TOFU</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- CHOPSTICKS GRAPHIC ELEMENT (BOTTOM RIGHT INTO POT) -->
+    <div class="pot-chopsticks" aria-hidden="true">
+      <span class="pot-chopstick"></span>
+      <span class="pot-chopstick"></span>
+    </div>
+
+  </main>
+
+</body>
+
+</html>
