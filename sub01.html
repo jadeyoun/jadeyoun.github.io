@@ -1,151 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHAT'S IN MY POT? — WIMP Magazine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WHAT'S IN MY POT? — WIMP Magazine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body class="pot-page">
-
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header__inner">
-      <a href="index.html" class="logo">WIMP</a>
-      <nav class="nav">
-        <ul class="nav__list">
-          <li class="nav__item"><a href="sub01.html" class="nav__link nav__link--active">Pot</a></li>
-          <li class="nav__item"><a href="index.html" class="nav__link">Magazine</a></li>
-          <li class="nav__item"><a href="sub02.html" class="nav__link">Interview</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- MAIN INTERACTIVE COMPOSITION STAGE (Pure CSS Checkbox + Form Reset) -->
-  <main class="pot-main">
-    <form class="pot-stage" action="#">
-
-      <!-- HIDDEN CHECKBOX STATE CONTROLLERS -->
-      <input type="checkbox" id="ing-01" class="pot-check">
-      <input type="checkbox" id="ing-02" class="pot-check">
-      <input type="checkbox" id="ing-03" class="pot-check">
-      <input type="checkbox" id="ing-04" class="pot-check">
-      <input type="checkbox" id="ing-05" class="pot-check">
-      <input type="checkbox" id="ing-06" class="pot-check">
-
-      <!-- TITLE OVER CENTER -->
-      <div class="pot-stage__header">
-        <h1 class="pot-stage__title">WHAT’S IN MY POT?</h1>
+  <body class="pot-page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container header__inner">
+        <a href="index.html" class="logo">WIMP</a>
+        <nav class="nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="sub01.html" class="nav__link nav__link--active">Pot</a>
+            </li>
+            <li class="nav__item">
+              <a href="index.html" class="nav__link">Magazine</a>
+            </li>
+            <li class="nav__item">
+              <a href="sub02.html" class="nav__link">Interview</a>
+            </li>
+          </ul>
+        </nav>
       </div>
+    </header>
 
-      <!-- MAIN 3-COLUMN LAYOUT: LEFT CERAMIC PLATE / CENTER POT / RIGHT CERAMIC PLATE -->
-      <div class="pot-stage__workspace">
+    <!-- MAIN INTERACTIVE COMPOSITION STAGE (Pure CSS Checkbox + Form Reset) -->
+    <main class="pot-main">
+      <form class="pot-stage" action="#">
+        <!-- HIDDEN CHECKBOX STATE CONTROLLERS -->
+        <input type="checkbox" id="ing-01" class="pot-check" />
+        <input type="checkbox" id="ing-02" class="pot-check" />
+        <input type="checkbox" id="ing-03" class="pot-check" />
+        <input type="checkbox" id="ing-04" class="pot-check" />
+        <input type="checkbox" id="ing-05" class="pot-check" />
+        <input type="checkbox" id="ing-06" class="pot-check" />
 
-        <!-- LEFT CERAMIC PLATE (3 INGREDIENTS) -->
-        <aside class="pot-tray pot-tray--left" aria-label="샤브샤브 재료 왼쪽 접시">
-          <div class="pot-plate-rim" aria-hidden="true"></div>
-          <div class="pot-tray__grid">
+        <!-- TITLE OVER CENTER -->
+        <div class="pot-stage__header">
+          <h1 class="pot-stage__title">WHAT’S IN MY POT?</h1>
+        </div>
 
-            <!-- 01. 청경채 -->
-            <label for="ing-01" class="pot-ingredient pot-ingredient--01" title="클릭하여 냄비에 청경채 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/bokchoy.png" alt="청경채" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">청경채</span>
-                <span class="pot-ingredient__en">BOK CHOY</span>
-              </span>
-            </label>
+        <!-- MAIN 3-COLUMN LAYOUT: LEFT CERAMIC PLATE / CENTER POT / RIGHT CERAMIC PLATE -->
+        <div class="pot-stage__workspace">
+          <!-- LEFT CERAMIC PLATE (3 INGREDIENTS) -->
+          <aside
+            class="pot-tray pot-tray--left"
+            aria-label="샤브샤브 재료 왼쪽 접시"
+          >
+            <div class="pot-plate-rim" aria-hidden="true"></div>
+            <div class="pot-tray__grid">
+              <!-- 01. 청경채 -->
+              <label
+                for="ing-01"
+                class="pot-ingredient pot-ingredient--01"
+                title="클릭하여 냄비에 청경채 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/bokchoy.png"
+                    alt="청경채"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">청경채</span>
+                  <span class="pot-ingredient__en">BOK CHOY</span>
+                </span>
+              </label>
 
-            <!-- 02. 배추 -->
-            <label for="ing-02" class="pot-ingredient pot-ingredient--02" title="클릭하여 냄비에 배추 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/cabbage.png" alt="배추" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">배추</span>
-                <span class="pot-ingredient__en">NAPA CABBAGE</span>
-              </span>
-            </label>
+              <!-- 02. 배추 -->
+              <label
+                for="ing-02"
+                class="pot-ingredient pot-ingredient--02"
+                title="클릭하여 냄비에 배추 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/cabbage.png"
+                    alt="배추"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">배추</span>
+                  <span class="pot-ingredient__en">NAPA CABBAGE</span>
+                </span>
+              </label>
 
-            <!-- 03. 양송이버섯 -->
-            <label for="ing-03" class="pot-ingredient pot-ingredient--03" title="클릭하여 냄비에 양송이버섯 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/mushroom.png" alt="양송이버섯" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">양송이버섯</span>
-                <span class="pot-ingredient__en">MUSHROOM</span>
-              </span>
-            </label>
+              <!-- 03. 양송이버섯 -->
+              <label
+                for="ing-03"
+                class="pot-ingredient pot-ingredient--03"
+                title="클릭하여 냄비에 양송이버섯 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/mushroom.png"
+                    alt="양송이버섯"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">양송이버섯</span>
+                  <span class="pot-ingredient__en">MUSHROOM</span>
+                </span>
+              </label>
+            </div>
+          </aside>
 
-          </div>
-        </aside>
+          <!-- CENTER HALF-AND-HALF SHABU POT -->
+          <section class="pot-center" aria-label="반반 샤브샤브 냄비">
+            <div class="pot-circle">
+              <img
+                src="images/pot.png"
+                alt="맑은 다시 육수와 얼큰한 육수가 담긴 반반 샤브샤브 냄비"
+                class="pot-circle__img"
+              />
+            </div>
 
-        <!-- CENTER HALF-AND-HALF SHABU POT -->
-        <section class="pot-center" aria-label="반반 샤브샤브 냄비">
-          <div class="pot-circle">
-            <img src="images/pot.png" alt="맑은 다시 육수와 얼큰한 육수가 담긴 반반 샤브샤브 냄비" class="pot-circle__img">
-          </div>
+            <div class="pot-reset-wrap">
+              <button type="reset" class="pot-reset-btn">RESET</button>
+            </div>
+          </section>
 
-          <div class="pot-reset-wrap">
-            <button type="reset" class="pot-reset-btn">RESET</button>
-          </div>
-        </section>
+          <!-- RIGHT CERAMIC PLATE (3 INGREDIENTS) -->
+          <aside
+            class="pot-tray pot-tray--right"
+            aria-label="샤브샤브 재료 오른쪽 접시"
+          >
+            <div class="pot-plate-rim" aria-hidden="true"></div>
+            <div class="pot-tray__grid">
+              <!-- 04. 소고기 -->
+              <label
+                for="ing-04"
+                class="pot-ingredient pot-ingredient--04"
+                title="클릭하여 냄비에 소고기 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/beef.png"
+                    alt="소고기"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">소고기</span>
+                  <span class="pot-ingredient__en">BEEF</span>
+                </span>
+              </label>
 
-        <!-- RIGHT CERAMIC PLATE (3 INGREDIENTS) -->
-        <aside class="pot-tray pot-tray--right" aria-label="샤브샤브 재료 오른쪽 접시">
-          <div class="pot-plate-rim" aria-hidden="true"></div>
-          <div class="pot-tray__grid">
+              <!-- 05. 숙주나물 -->
+              <label
+                for="ing-05"
+                class="pot-ingredient pot-ingredient--05"
+                title="클릭하여 냄비에 숙주나물 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/sprouts.png"
+                    alt="숙주나물"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">숙주나물</span>
+                  <span class="pot-ingredient__en">BEAN SPROUTS</span>
+                </span>
+              </label>
 
-            <!-- 04. 소고기 -->
-            <label for="ing-04" class="pot-ingredient pot-ingredient--04" title="클릭하여 냄비에 소고기 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/beef.png" alt="소고기" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">소고기</span>
-                <span class="pot-ingredient__en">BEEF</span>
-              </span>
-            </label>
-
-            <!-- 05. 숙주나물 -->
-            <label for="ing-05" class="pot-ingredient pot-ingredient--05" title="클릭하여 냄비에 숙주나물 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/sprouts.png" alt="숙주나물" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">숙주나물</span>
-                <span class="pot-ingredient__en">BEAN SPROUTS</span>
-              </span>
-            </label>
-
-            <!-- 06. 두부 -->
-            <label for="ing-06" class="pot-ingredient pot-ingredient--06" title="클릭하여 냄비에 두부 넣기/빼기">
-              <span class="pot-ingredient__media">
-                <img src="images/tofu.png" alt="두부" class="pot-ingredient__img">
-              </span>
-              <span class="pot-ingredient__label">
-                <span class="pot-ingredient__name">두부</span>
-                <span class="pot-ingredient__en">TOFU</span>
-              </span>
-            </label>
-
-          </div>
-        </aside>
-
-      </div>
-    </form>
-  </main>
-
-</body>
-
+              <!-- 06. 두부 -->
+              <label
+                for="ing-06"
+                class="pot-ingredient pot-ingredient--06"
+                title="클릭하여 냄비에 두부 넣기/빼기"
+              >
+                <span class="pot-ingredient__media">
+                  <img
+                    src="images/tofu.png"
+                    alt="두부"
+                    class="pot-ingredient__img"
+                  />
+                </span>
+                <span class="pot-ingredient__label">
+                  <span class="pot-ingredient__name">두부</span>
+                  <span class="pot-ingredient__en">TOFU</span>
+                </span>
+              </label>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </main>
+  </body>
 </html>
