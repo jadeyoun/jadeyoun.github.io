@@ -2073,3 +2073,935 @@ ul {
     letter-spacing: 0.07em;
   }
 }
+
+/* ================================================================
+   SUB02 — STORE OF THE MONTH / SHABU ARCHIVE
+   Scoped to body.archive-page to protect the other pages.
+   Shared header, typography tokens, reset and container use style.css.
+   ================================================================ */
+body.archive-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body.archive-page {
+  --bg: #fff;
+  --ink: #111;
+  --sub: #555;
+  --muted: #888;
+  --line: #111;
+  --line-light: #e5e5e5;
+  --soft: #f6f6f4;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --kr: "Noto Serif KR", serif;
+  --sans:
+    "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --max: 1240px;
+  --pad: 32px;
+}
+
+body.archive-page .nav__link:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width 0.25s;
+}
+
+body.archive-page .nav__link:hover:after {
+  width: 100%;
+}
+
+/* 현재 페이지 메뉴 밑줄 유지 */
+body.archive-page .nav__link--active:after {
+  width: 100%;
+}
+
+body.archive-page .main-content {
+  padding-top: 48px;
+  padding-bottom: 110px;
+}
+
+body.archive-page .archive-hero {
+  margin-bottom: 70px;
+}
+
+body.archive-page .hero-meta {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+body.archive-page .main-title {
+  font-family: var(--font-serif-display);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  margin: 0px 0 12px;
+}
+
+body.archive-page .monthly-store {
+  margin-bottom: 125px;
+}
+
+body.archive-page .section-heading {
+  border-top: none;
+  padding-top: 0;
+  margin-bottom: 34px;
+}
+
+body.archive-page .section-meta {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+body.archive-page .section-meta span:first-child {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+body.archive-page .section-heading h2 {
+  font: 400 clamp(1.6rem, 3vw, 2.35rem) var(--kr);
+  margin-top: 12px;
+}
+
+body.archive-page .monthly-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 58px;
+  align-items: start;
+}
+
+body.archive-page .monthly-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+
+body.archive-page .monthly-photo {
+  height: 610px;
+  transition: transform 0.7s;
+}
+
+body.archive-page .monthly-photo-wrap:hover .monthly-photo {
+  transform: scale(1.025);
+}
+
+body.archive-page .photo-index {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 5px #333;
+}
+
+body.archive-page .monthly-copy {
+  padding: 8px 0;
+}
+
+body.archive-page .eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+body.archive-page .monthly-copy h3 {
+  font: 500 clamp(2.5rem, 4vw, 4rem) var(--kr);
+  margin: 8px 0 0;
+}
+
+body.archive-page .store-en {
+  font: italic 1.15rem var(--serif);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+body.archive-page .store-description {
+  font-family: var(--font-serif-kr);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+  margin: 28px 0;
+}
+
+body.archive-page .menu-highlight {
+  border: none;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.archive-page .menu-highlight span,
+body.archive-page .editor-note span,
+body.archive-page .store-facts span {
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  olor: var(--muted);
+}
+
+body.archive-page .menu-highlight strong {
+  font: 500 0.95rem var(--kr);
+}
+
+body.archive-page .monthly-copy blockquote {
+  font: italic 1.35rem/1.65 var(--serif);
+  margin: 26px 0;
+  color: #333;
+}
+
+body.archive-page .editor-note {
+  font: 300 0.82rem/1.9 var(--kr);
+  color: var(--sub);
+  padding-bottom: 24px;
+  word-break: keep-all;
+}
+
+body.archive-page .editor-note span {
+  display: block;
+  margin-bottom: 7px;
+}
+
+body.archive-page .store-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+body.archive-page .store-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.archive-page .store-facts strong {
+  font: 400 0.78rem var(--kr);
+  word-break: keep-all;
+}
+
+body.archive-page .text-link {
+  display: inline-flex;
+  gap: 28px;
+  align-items: center;
+  margin-top: 30px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+}
+
+body.archive-page .text-link span {
+  font-size: 1rem;
+}
+
+body.archive-page .sample-note,
+body.archive-page .archive-disclaimer {
+  font-size: 0.68rem;
+  color: #999;
+  margin-top: 18px;
+}
+
+body.archive-page .archive-section {
+  background: var(--soft);
+  padding: 95px 0 110px;
+}
+
+body.archive-page .archive-heading {
+  margin-bottom: 38px;
+}
+
+body.archive-page .archive-heading h2 {
+  font: 400 clamp(2.4rem, 5vw, 4.7rem) var(--serif);
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+body.archive-page .archive-heading > p {
+  font: 300 0.85rem var(--kr);
+  color: var(--sub);
+  margin-top: 8px;
+}
+
+body.archive-page .archive-toolbar {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  padding: 28px 30px 20px;
+  margin-bottom: 58px;
+}
+
+body.archive-page .archive-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+/* SEARCH THE ARCHIVE / REGION / STORE FEATURES 등 */
+
+body.archive-page .archive-search label,
+body.archive-page .filter-block legend,
+body.archive-page .filter-block > label {
+  font-size: 1rem;
+  letter-spacing: 0.17em;
+  font-weight: 600;
+}
+
+/* 검색창 안내 문구 */
+
+body.archive-page .archive-search input {
+  width: 100%;
+  border: 0;
+  padding: 12px 2px;
+  font: 300 1.5rem var(--kr);
+  outline: none;
+}
+
+body.archive-page .archive-search input:focus {
+  border-color: #111;
+}
+
+body.archive-page .filter-block {
+  border: 0;
+  padding: 22px 0 18px;
+}
+
+/* 지역 선택 버튼 */
+
+body.archive-page .filter-block legend {
+  margin-bottom: 15px;
+}
+
+body.archive-page .region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+body.archive-page .region-filter legend {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+body.archive-page .region-filter label input,
+body.archive-page .style-filter input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.archive-page .region-filter label span {
+  display: inline-block;
+  padding: 7px 16px;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+body.archive-page .region-filter input:checked + span,
+body.archive-page .region-filter label:hover span {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* 프리미엄 고기 / 유기농 채소 등 */
+
+body.archive-page .style-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+body.archive-page .style-filter legend {
+  width: 100%;
+}
+
+body.archive-page .style-filter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 300 1.5rem var(--kr);
+  cursor: pointer;
+}
+
+body.archive-page .style-filter input {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #999;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+body.archive-page .style-filter input:checked {
+  background: #111;
+  border-color: #111;
+}
+
+body.archive-page .style-filter input:checked:after {
+  content: "✓";
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+body.archive-page .filter-bottom {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr;
+  gap: 30px;
+  padding-top: 22px;
+}
+
+body.archive-page .range-filter > label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.archive-page .range-filter > label strong {
+  font-weight: 500;
+}
+
+body.archive-page .range-filter input[type="range"] {
+  width: 100%;
+  margin-top: 18px;
+  accent-color: #111;
+}
+
+body.archive-page .range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+body.archive-page .filter-caption {
+  font-size: 0.66rem;
+  color: #999;
+  margin-top: 17px;
+}
+
+body.archive-page .map-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+body.archive-page .map-title-row h3 {
+  font: italic 2rem var(--serif);
+}
+
+body.archive-page .map-count {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+body.archive-page .map-panel {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr;
+  border: 1px solid var(--line-light);
+  background: #fff;
+  min-height: 420px;
+}
+
+body.archive-page .map-graphic {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  background: #f0f0ed;
+}
+
+body.archive-page .map-water-label {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  font: italic 0.85rem var(--serif);
+  letter-spacing: 0.13em;
+  color: #999;
+}
+
+body.archive-page .land-shape {
+  position: absolute;
+  background: #d8d8d2;
+  border: 1px solid #c5c5bd;
+}
+
+body.archive-page .land-main {
+  width: 220px;
+  height: 330px;
+  left: 46%;
+  top: 48%;
+  transform: translate(-50%, -50%) rotate(18deg);
+  border-radius: 48% 43% 42% 50% / 18% 24% 62% 70%;
+  clip-path: polygon(
+    40% 0,
+    75% 7%,
+    92% 24%,
+    80% 40%,
+    95% 55%,
+    73% 68%,
+    68% 88%,
+    47% 100%,
+    30% 85%,
+    24% 66%,
+    8% 54%,
+    18% 34%,
+    5% 18%
+  );
+}
+
+body.archive-page .land-jeju {
+  width: 43px;
+  height: 17px;
+  left: 34%;
+  bottom: 13%;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+body.archive-page .map-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.59rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+body.archive-page .map-pin i {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  outline: 1px solid #111;
+  background: #111;
+  border-radius: 50%;
+}
+
+body.archive-page .pin-seoul {
+  left: 45%;
+  top: 30%;
+}
+
+body.archive-page .pin-incheon {
+  left: 34%;
+  top: 34%;
+}
+
+body.archive-page .pin-gyeonggi {
+  left: 54%;
+  top: 24%;
+}
+
+body.archive-page .pin-daejeon {
+  left: 46%;
+  top: 52%;
+}
+
+body.archive-page .pin-daegu {
+  left: 61%;
+  top: 65%;
+}
+
+body.archive-page .pin-busan {
+  left: 69%;
+  top: 77%;
+}
+
+body.archive-page .map-legend {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: #777;
+}
+
+body.archive-page .map-legend span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.archive-page .map-legend i {
+  width: 7px;
+  height: 7px;
+  background: #111;
+  border-radius: 50%;
+}
+
+body.archive-page .map-aside {
+  padding: 38px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 1px solid var(--line-light);
+}
+
+body.archive-page .map-aside h4 {
+  font: 400 1.8rem/1.5 var(--kr);
+  margin: 20px 0;
+}
+
+body.archive-page .map-aside p {
+  font: 300 0.8rem/2 var(--kr);
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+body.archive-page .map-stat {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid var(--line-light);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+body.archive-page .map-stat strong {
+  font: 400 3rem var(--serif);
+}
+
+body.archive-page .map-stat span {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+body.archive-page .archive-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 65px 0 20px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+body.archive-page .archive-results-head h3 {
+  font: italic 1.7rem var(--serif);
+}
+
+body.archive-page .archive-results-head span {
+  font-size: 0.63rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+body.archive-page .store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px 22px;
+}
+
+body.archive-page .archive-card {
+  background: #fff;
+}
+
+body.archive-page .card-image {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  background: #e6e6e2;
+}
+
+body.archive-page .card-image img {
+  transition: transform 0.6s;
+}
+
+body.archive-page .archive-card:hover .card-image img {
+  transform: scale(1.04);
+}
+
+body.archive-page .card-image > span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  padding: 5px 9px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+body.archive-page .card-info {
+  padding: 17px 17px 20px;
+  border: 1px solid var(--line-light);
+  border-top: 0;
+}
+
+body.archive-page .card-info > p:first-child {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+body.archive-page .card-info h4 {
+  font: 500 1.35rem var(--kr);
+  margin: 5px 0;
+}
+
+body.archive-page .card-info > p:nth-of-type(2) {
+  font: 300 0.78rem var(--kr);
+  color: var(--sub);
+}
+
+body.archive-page .card-info a {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.63rem;
+  letter-spacing: 0.15em;
+}
+
+body.archive-page .archive-disclaimer {
+  margin-top: 25px;
+}
+
+body.archive-page .footer {
+  border-top: 1px solid var(--line);
+  padding: 70px 0 45px;
+}
+
+body.archive-page .footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+body.archive-page .footer__logo {
+  font: 700 2.2rem var(--serif);
+  letter-spacing: 0.25em;
+}
+
+body.archive-page .footer__tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin: 5px 0 15px;
+}
+
+body.archive-page .footer__desc {
+  font: 300 0.82rem/1.9 var(--kr);
+  color: var(--sub);
+  max-width: 420px;
+}
+
+body.archive-page .footer__nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
+body.archive-page .footer__nav-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+body.archive-page .footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.archive-page .footer__link,
+body.archive-page .footer__info {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--sub);
+}
+
+body.archive-page .footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 25px;
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ARCHIVE — 섹션 사이 간격 */
+
+/* 1. 검색창과 REGION 사이 */
+body.archive-page .region-filter {
+  padding-top: 40px;
+}
+
+/* 2. REGION 버튼과 STORE FEATURES 사이 */
+body.archive-page .region-filter {
+  padding-bottom: 35px;
+}
+
+body.archive-page .style-filter {
+  padding-top: 35px;
+}
+
+/* 3. STORE FEATURES와 하단 필터 사이 */
+body.archive-page .style-filter {
+  padding-bottom: 40px;
+}
+
+body.archive-page .filter-bottom {
+  padding-top: 40px;
+}
+
+@media (max-width: 850px) {
+  body.archive-page {
+    --pad: 22px;
+  }
+  body.archive-page .monthly-layout {
+    gap: 30px;
+  }
+  body.archive-page .monthly-photo {
+    height: 520px;
+  }
+  body.archive-page .filter-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.archive-page .date-filter {
+    grid-column: 1/-1;
+  }
+  body.archive-page .map-panel {
+    grid-template-columns: 1fr;
+  }
+  body.archive-page .map-aside {
+    border-left: 0;
+    border-top: 1px solid var(--line-light);
+    min-height: 230px;
+  }
+  body.archive-page .map-stat {
+    margin-top: 25px;
+  }
+  body.archive-page .store-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body.archive-page .footer__top {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.archive-page {
+    --pad: 18px;
+  }
+  body.archive-page .main-content {
+    padding-top: 30px;
+  }
+  body.archive-page .archive-hero {
+    margin-bottom: 70px;
+  }
+  body.archive-page .main-title {
+  }
+  body.archive-page .main-subtitle {
+    font-size: 0.85rem;
+  }
+  body.archive-page .archive-intro {
+    font-size: 0.78rem;
+  }
+  body.archive-page .monthly-store {
+    margin-bottom: 80px;
+  }
+  body.archive-page .monthly-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  body.archive-page .monthly-photo {
+    height: 360px;
+  }
+  body.archive-page .monthly-copy h3 {
+    font-size: 2.8rem;
+  }
+  body.archive-page .store-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.archive-page .archive-section {
+    padding: 65px 0 75px;
+  }
+  body.archive-page .archive-toolbar {
+    padding: 20px 17px;
+  }
+  body.archive-page .filter-bottom {
+    grid-template-columns: 1fr;
+  }
+  body.archive-page .date-filter {
+    grid-column: auto;
+  }
+  body.archive-page .map-title-row {
+    align-items: start;
+    gap: 15px;
+    flex-direction: column;
+  }
+  body.archive-page .map-graphic {
+    min-height: 360px;
+  }
+  body.archive-page .land-main {
+    width: 175px;
+    height: 270px;
+  }
+  body.archive-page .map-pin {
+    font-size: 0.5rem;
+  }
+  body.archive-page .map-aside {
+    padding: 28px 22px;
+  }
+  body.archive-page .store-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  body.archive-page .card-image {
+    height: 240px;
+  }
+  body.archive-page .archive-results-head h3 {
+    font-size: 1.35rem;
+  }
+  body.archive-page .archive-results-head span {
+    font-size: 0.55rem;
+  }
+  body.archive-page .footer__top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  body.archive-page .footer__bottom {
+    flex-direction: column;
+    font-size: 0.57rem;
+  }
+}
