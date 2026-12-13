@@ -49,6 +49,25 @@
         <div class="pot-stage__header">
           <h1 class="pot-stage__title">WHAT’S IN MY POT?</h1>
         </div>
+        <!-- BROTH RADIO CONTROLLERS -->
+        <input
+          type="radio"
+          name="broth"
+          id="broth-mild"
+          class="pot-check"
+          checked
+        />
+
+        <input type="radio" name="broth" id="broth-spicy" class="pot-check" />
+
+        <!-- BROTH SELECTOR -->
+        <div class="pot-broth">
+          <div class="pot-broth__options">
+            <label for="broth-mild" class="pot-broth__option">MILD</label>
+            <span class="pot-broth__divider">/</span>
+            <label for="broth-spicy" class="pot-broth__option">SPICY</label>
+          </div>
+        </div>
 
         <!-- MAIN 3-COLUMN LAYOUT: LEFT CERAMIC PLATE / CENTER POT / RIGHT CERAMIC PLATE -->
         <div class="pot-stage__workspace">
@@ -67,7 +86,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/bokchoy.png"
+                    src="images/bokchoy.webp"
                     alt="청경채"
                     class="pot-ingredient__img"
                   />
@@ -86,7 +105,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/cabbage.png"
+                    src="images/cabbage.webp"
                     alt="배추"
                     class="pot-ingredient__img"
                   />
@@ -105,7 +124,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/mushroom.png"
+                    src="images/mushroom.webp"
                     alt="양송이버섯"
                     class="pot-ingredient__img"
                   />
@@ -119,12 +138,21 @@
           </aside>
 
           <!-- CENTER HALF-AND-HALF SHABU POT -->
-          <section class="pot-center" aria-label="반반 샤브샤브 냄비">
+          <!-- CENTER SHABU POT -->
+          <section class="pot-center" aria-label="샤브샤브 냄비">
             <div class="pot-circle">
+              <!-- MILD : DEFAULT -->
               <img
-                src="images/pot.png"
-                alt="맑은 다시 육수와 얼큰한 육수가 담긴 반반 샤브샤브 냄비"
-                class="pot-circle__img"
+                src="images/npot.webp"
+                alt="맑은 육수"
+                class="pot-circle__img pot-circle__img--mild"
+              />
+
+              <!-- SPICY -->
+              <img
+                src="images/hpot.webp"
+                alt="매운 육수"
+                class="pot-circle__img pot-circle__img--spicy"
               />
             </div>
 
@@ -148,7 +176,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/beef.png"
+                    src="images/beef.webp"
                     alt="소고기"
                     class="pot-ingredient__img"
                   />
@@ -167,7 +195,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/sprouts.png"
+                    src="images/bean.webp"
                     alt="숙주나물"
                     class="pot-ingredient__img"
                   />
@@ -186,7 +214,7 @@
               >
                 <span class="pot-ingredient__media">
                   <img
-                    src="images/tofu.png"
+                    src="images/tofu.webp"
                     alt="두부"
                     class="pot-ingredient__img"
                   />
