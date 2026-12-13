@@ -2261,7 +2261,7 @@ body.archive-page .editor-note span,
 body.archive-page .store-facts span {
   font-size: 0.63rem;
   letter-spacing: 0.16em;
-  olor: var(--muted);
+  color: var(--muted);
 }
 
 body.archive-page .menu-highlight strong {
